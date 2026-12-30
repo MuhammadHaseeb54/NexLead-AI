@@ -1,5 +1,9 @@
 # NexLead AI — AI Sales Intelligence & Automation Platform
 
+**Live Production Deployment (Vercel):**
+- **Frontend App:** https://nexlead-ai-frontend.vercel.app
+- **Backend API & Docs:** https://nexlead-ai-backend.vercel.app/docs
+
 An upgraded, full-stack **AI Sales Intelligence & Automation Platform** evolved directly from the existing FastAPI + Groq AI Sales Assistant. It unifies CRM lead management, explainable lead scoring, conversational AI Sales Copilot, Retrieval-Augmented Generation (RAG), multi-channel outreach generation, an 8-stage visual sales pipeline, approval-gated follow-up automation, predictive conversion ML, real-time analytics, and RBAC authentication.
 
 ---
