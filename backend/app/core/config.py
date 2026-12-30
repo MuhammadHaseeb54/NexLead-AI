@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     # Limits & Storage
     MAX_UPLOAD_SIZE_MB: int = 10
     RATE_LIMIT_DEFAULT: str = "120/minute"
-    DATA_DIR: str = "data"
+    DATA_DIR: str = "/tmp/data" if os.getenv("VERCEL") == "1" else "data"
 
     # Optional external integrations
     GOOGLE_CLIENT_ID: str = ""

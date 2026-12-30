@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+.pytest_cache
+tests
+sales_assistant.db
+data
+Dockerfile
+alembic
+alembic.ini
+pytest.ini
+requirements-dev.txt
+test.py

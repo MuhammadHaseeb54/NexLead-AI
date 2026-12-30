@@ -15,6 +15,9 @@ htmlcov/
 .env
 .env.local
 .env.*.local
+.vercel
+backend/.vercel
+frontend/.vercel
 
 # Databases & Runtime Data
 *.db-journal
