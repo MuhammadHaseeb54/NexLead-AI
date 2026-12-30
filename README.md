@@ -43,26 +43,26 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed component diagrams
 ## 7. Folder Structure
 ```text
 AI_Sales_Assistant/
-├── main.py                      # FastAPI entrypoint (V2 /api/* + preserved legacy routes)
-├── database.py                  # PostgreSQL / SQLite SQLAlchemy engine & session
-├── models.py                    # 21 relational SQLAlchemy models
-├── schemas.py                   # Pydantic v2 request/response schemas
-├── rules_engine.py              # Upgraded weighted explainable scoring engine
-├── ai_generator.py              # Upgraded multi-channel smart outreach generator
-├── seed_data.py                 # Default users, pipeline stages, rules, sequences
-├── migrate_legacy_data.py       # Non-destructive migrator for sales_assistant.db
-├── app/
-│   ├── core/                    # config.py, security.py (JWT/bcrypt/Fernet), rate_limit.py
-│   ├── services/                # llm_service, lead_service, rag_service, copilot_service, ml_service
-│   ├── routers/                 # 12 modular FastAPI routers
-│   └── worker.py                # Celery background worker
-├── alembic/                     # Database migration environment & revisions
-├── frontend/                    # Next.js 15 App Router SaaS application (21 pages) + legacy HTML
-├── tests/                       # Pytest automated API, AI, RAG, ML, and RBAC test suite
+├── backend/                     # FastAPI backend, AI/RAG/ML services, DB & tests
+│   ├── main.py                  # FastAPI entrypoint (V2 /api/* + preserved legacy routes)
+│   ├── database.py              # PostgreSQL / SQLite SQLAlchemy engine & session
+│   ├── models.py                # 21 relational SQLAlchemy models
+│   ├── schemas.py               # Pydantic v2 request/response schemas
+│   ├── rules_engine.py          # Upgraded weighted explainable scoring engine
+│   ├── ai_generator.py          # Upgraded multi-channel smart outreach generator
+│   ├── seed_data.py             # Default users, pipeline stages, rules, sequences
+│   ├── migrate_legacy_data.py   # Non-destructive migrator for sales_assistant.db
+│   ├── app/                     # core/, services/, routers/, worker.py
+│   ├── alembic/                 # Database migration environment & revisions
+│   ├── tests/                   # Pytest automated API, AI, RAG, ML, and RBAC suite
+│   ├── requirements.txt
+│   └── Dockerfile
+├── frontend/                    # Next.js 15 App Router SaaS frontend (21 pages) + legacy HTML
 ├── docs/                        # ARCHITECTURE, DATABASE, API, AI_IMPLEMENTATION, TESTING, DEPLOYMENT
-├── Dockerfile.backend
 ├── docker-compose.yml
-└── .env.example
+├── .dockerignore
+├── .env.example
+└── README.md
 ```
 
 ## 8. Database Architecture
@@ -78,6 +78,7 @@ cp .env.example .env
 # Edit .env and set GROQ_API_KEY and JWT_SECRET_KEY
 
 # 3. Install Python backend dependencies
+cd backend
 pip install -r requirements.txt
 
 # 4. Run database migrations & preserve legacy data
@@ -85,7 +86,7 @@ alembic upgrade head
 python migrate_legacy_data.py
 
 # 5. Install Next.js frontend dependencies
-cd frontend && npm install
+cd ../frontend && npm install
 ```
 
 ## 10. Environment Configuration
@@ -97,6 +98,7 @@ Copy `.env.example` to `.env`. Key variables:
 
 ## 11. Backend Execution
 ```bash
+cd backend
 uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 Swagger UI: http://127.0.0.1:8000/docs
@@ -129,7 +131,7 @@ Logistic Regression, Random Forest, and XGBoost conversion modeling with stratif
 ## 17. Testing
 ```bash
 # Backend API, AI, RAG, ML, and RBAC tests (9 tests)
-python -m pytest -v
+cd backend && python -m pytest -v
 
 # Frontend component, form validation, navigation & API tests (7 tests)
 cd frontend && npm test

@@ -22,12 +22,16 @@ htmlcov/
 data/uploads/
 data/vector_store/
 data/models/
+backend/data/uploads/
+backend/data/vector_store/
+backend/data/models/
 
 # Frontend / Node
 frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/coverage/
+frontend/tsconfig.tsbuildinfo
 npm-debug.log*
 
 # IDE / OS

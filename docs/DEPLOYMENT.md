@@ -26,6 +26,7 @@ curl http://localhost:8000/health
 ## Option 2: Local Development (Without Docker)
 1. **Backend**:
    ```bash
+   cd backend
    pip install -r requirements.txt
    alembic upgrade head
    python migrate_legacy_data.py
