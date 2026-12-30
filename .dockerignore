@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+.env
+frontend/node_modules
+frontend/.next
+*.legacy_backup
+data/uploads/*
+data/vector_store/*
+data/models/*
